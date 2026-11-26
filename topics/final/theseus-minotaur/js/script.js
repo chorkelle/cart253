@@ -2,7 +2,7 @@
  * Theseus and the Minotaur
  * Charlotte Walsh
  * 
- * Escape the minotaur's labyrinth
+ * Escape the minotaur's labyrinth... except you can't.
  */
 
 "use strict";
@@ -241,15 +241,9 @@ function moveTheseus() {
     else if (keyIsDown(RIGHT_ARROW)) theseus.velocity.x = theseus.speed;
     else theseus.velocity.x = 0;
 
+    // Lets Theseus actually move according to his velocity
     theseus.x += theseus.velocity.x
     theseus.y += theseus.velocity.y
-
-    // // 2. Normalize so diagonal movement isn't faster
-    // let v = createVector(theseus.x, theseus.y);
-    // v.setMag(minotaur.speed);
-
-    // x += v.x;
-    // y += v.y;
 
     // Draws Theseus
     push();
@@ -302,7 +296,9 @@ function moveMinotaur() {
     pop();
 }
 
-
+/**
+ * Creates the labyrinth walls 
+ */
 function labyrinthWalls(wall) {
 
     // push();
@@ -335,25 +331,3 @@ function labyrinthWalls(wall) {
     theseus.y = constrain(theseus.y, Canvas.top + theseus.size / 2, Canvas.bottom - theseus.size / 2);
 
 }
-
-
-// const walls = {
-//     wallA: {
-//         x: 0,
-//         y: -20,
-//         width: 30,
-//         height: 460
-//     },
-//     wallB: {
-//         x: 0,
-//         y: 530,
-//         width: 30,
-//         height: 100
-//     },
-//     wallC: {
-//         x: 0,
-//         y: 0,
-//         width: 599,
-//         height: 35
-//     }
-// }

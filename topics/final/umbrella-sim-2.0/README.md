@@ -1,8 +1,8 @@
-# Umbrella Sim 2.0
+# Protect Pandoras Box
 
 Charlotte Walsh
 
-[View this project online](https://chorkelle.github.io/cart253/topics/prototyping/umbrella-sim-2.0/)
+[View this project online](https://chorkelle.github.io/cart253/topics/final/pandoras-box/)
 
 ## Description
 

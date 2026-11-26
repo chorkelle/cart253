@@ -1,94 +1,46 @@
 /**
- * Umbrella Sim 2.0
+ * Pandoras Box
  * Charlotte Walsh 
  * 
- * Avoid the evil raindrop. AKA, umbrella simulator where one raindrop is evil
+ * Protect pandoras box and dont let it get opened.
  */
 
 "use strict";
 
+let trail = [];
+const maxTrailLength = 500;
 
 /**
- * Makes raindrop a variable
+ * Makes the hands come for the box
 */
-const raindrop = {
+const hand = {
 
     x: 300,
     y: 0,
     size: 15,
-    fill: {
-        r: 150,
-        g: 150,
-        b: 200,
-    },
-    velocity: 19
+    fill: "red",
+    velocity: 5
 
 }
 
 /**
- * Makes a second raindrop 
+ * Shield to protect the box
 */
-const raindropB = {
-
-    x: 400,
-    y: -9,
-    size: 15,
-    fill: {
-        r: 150,
-        g: 150,
-        b: 200,
-    },
-    velocity: 17
-
-}
-
-/**
- * Makes a third raindrop
-*/
-let raindropC = {
-
-    x: 150,
-    y: -5,
-    size: 15,
-    fill: {
-        r: 150,
-        g: 150,
-        b: 200,
-    },
-    velocity: 16
-
-}
-
-/**
- * Makes a fourth raindrop
-*/
-let raindropD = {
-
-    x: 220,
-    y: 1,
-    size: 15,
-    fill: {
-        r: 150,
-        g: 150,
-        b: 200,
-    },
-    velocity: 20
-
-}
-
-/**
- * Umbrella
-*/
-const umbrella = {
+const shield = {
 
     x: 0,
     y: 0,
     size: 100,
-    fill: {
-        r: 200,
-        g: 100,
-        b: 100
-    }
+    fill: "gold"
+
+}
+
+const pandora = {
+
+    x: 375,
+    y: 500,
+    size: 100,
+    fill: "black",
 
 }
 
@@ -97,7 +49,7 @@ const umbrella = {
 */
 function setup() {
 
-    createCanvas(600, 600);
+    createCanvas(850, 600);
 
 
 }
@@ -107,117 +59,144 @@ function setup() {
  * Draws a rainy day with an umbrella you can control
 */
 function draw() {
-    background(20, 45, 66);
-
+    // Draws the background
+    background(230);
     // gets rid of cursor
     noCursor();
 
-    // draws rain
-    drawRain(raindrop);
-    drawRain(raindropB);
-    drawRain(raindropC);
-    drawRain(raindropD);
+    // Draws the hands
+    drawHand(hand);
+    // Moves the hands
+    moveHand(hand);
 
-    // moves the raindrops
-    moveRain(raindrop);
-    moveRain(raindropB);
-    moveRain(raindropC);
-    moveRain(raindropD);
-
-    // draws umbrella
-    drawUmbrella();
-    updateUmbrella();
+    // Draws the shield
+    drawShield();
+    updateShield();
 
     //Makes the rain drops bigger for the evil raindrop
-    evilRain(raindrop);
+    evilRain(hand);
 
-    //Makes the rain drops smaller for the good raindrops
-    goodRain(raindropB);
-    goodRain(raindropC);
-    goodRain(raindropD);
+    openPandora(hand);
 
+    drawPandora();
 
+}
 
+function drawPandora() {
+    // Draws the box
+    noStroke();
+    push();
+    fill(pandora.fill);
+    rect(pandora.x, pandora.y, pandora.size, pandora.size);
+    pop();
 }
 
 /**
  * Draws the raindrops (individually because I couldnt figure out how to multiply them... yet)
 */
-function drawRain(raindrop) {
+function drawHand(hand) {
 
     // Draws the raindrops
     noStroke();
     push();
-    fill(raindrop.fill.r, raindrop.fill.g, raindrop.fill.b);
-    ellipse(raindrop.x, raindrop.y, raindrop.size, raindrop.size);
+    fill(hand.fill);
+    rect(hand.x, hand.y, hand.size, hand.size, 5);
     pop();
 
-}
+    // Draws the palm
+    noStroke();
+    push();
+    fill(hand.fill);
+    ellipse(hand.x + 10, hand.y + 10, hand.size + 25);
+    pop();
 
-/**
- * Makes the rain cycle
- */
-function moveRain(raindrop) {
+    // Draws the fingers
+    noStroke();
+    push();
+    fill(hand.fill);
+    rect(hand.x + 10, hand.y + 10, hand.size / 2, hand.size + 20, 3);
+    rect(hand.x - 10, hand.y + 10, hand.size / 2, hand.size + 20, 3);
+    rect(hand.x + 20, hand.y + 10, hand.size / 2, hand.size + 20, 3);
+    rect(hand.x, hand.y + 10, hand.size / 2, hand.size + 20, 3);
+    rect(hand.x + 10, hand.y + 5, hand.size + 20, hand.size / 2, 3);
+    pop();
 
-    // moves the rain down
-    raindrop.y += raindrop.velocity
-    // brings back the raindrop
-    if (raindrop.y >= 600) {
-        raindrop.y = 0,
-            raindrop.x = random(0, 600);
+    // Add current position
+    trail.push({ x: hand.x, y: hand.y });
+    // Remove the oldest position when over the limit
+    if (trail.length > maxTrailLength) {
+        trail.shift();
+    }
+    // Draw the trail from oldest to newest
+    for (let i = 0; i < trail.length; i++) {
+        let pos = trail[i];
+        // draws the trail
+        fill(hand.fill, 250);
+        rect(pos.x, pos.y, 20, 20, 5);
     }
 
 }
 
 /**
- * Makes the umbrella your curser
+ * Makes the hands move
  */
-function updateUmbrella() {
+function moveHand(hand) {
 
-    umbrella.x = mouseX;
-    umbrella.y = mouseY;
+    // moves the rain down
+    hand.y += hand.velocity
+    // brings back the raindrop
+    if (hand.y >= 600) {
+        hand.y = 0,
+            hand.x = random(0, 850);
+    }
+
+    if (hand.x > pandora.x + pandora.size / 2) {
+        hand.x -= random(1, hand.velocity);
+    }
+    if (hand.x < pandora.x + pandora.size / 2) {
+        hand.x += random(1, hand.velocity);
+    }
+
+    // hand.velocity += 0.01;
+
+}
+
+/**
+ * Makes the shield your curser
+ */
+function updateShield() {
+
+    shield.x = mouseX;
+    shield.y = mouseY;
 
 }
 
 /**
    * Makes the umbrella catch the rain
    */
-function evilRain(raindrop) {
-    // Calculate distance between umbrella and raindrop 
-    const d = dist(umbrella.x, umbrella.y, raindrop.x, raindrop.y);
-    const overlap = (d < umbrella.size / 2 + raindrop.size / 2);
+function evilRain(hand) {
+    // Calculate distance between hand and pandoras 
+    const d = dist(shield.x, shield.y, hand.x, hand.y);
+    const overlap = (d < shield.size / 2 + hand.size / 2);
 
     // Makes the raindrop restart its fall cycle and get HUGE!!
     if (overlap) {
-        raindrop.y = 0;
-        raindrop.x = random(0, 600);
-        raindrop.size += 10;
+        hand.y = 0;
+        hand.x = random(0, 600);
+        trail = [];
     }
 
-    // Makes sure evil raindrop can't get smaller than starting size
-    if (raindrop.size < 15) {
-        raindrop.size = 15
-    }
 }
 
-/**
-   * Makes the umbrella catch the rain
-    */
-function goodRain(raindrop) {
-    // Calculate distance between umbrella and raindrop 
-    const d = dist(umbrella.x, umbrella.y, raindrop.x, raindrop.y);
-    const overlap = (d < umbrella.size / 2 + raindrop.size / 2);
+function openPandora(hand) {
+    // Calculate distance between hand and pandoras box 
+    const d = dist(pandora.x, pandora.y, hand.x, hand.y);
+    const overlap = (d < pandora.size / 2 + hand.size / 2);
 
-    // makes the raindrop restart its fall cycle!! B
+    // Makes the raindrop restart its fall cycle and get HUGE!!
     if (overlap) {
-        raindrop.y = 0;
-        raindrop.x = random(0, 600);
-        raindrop.size -= 3;
-    }
-
-    // Makes sure evil raindrop can't get smaller than starting size
-    if (raindrop.size < 15) {
-        raindrop.size = 15
+        pandora.x += random(-2, 2);
+        pandora.y += random(-1, 1);
     }
 
 }
@@ -225,28 +204,20 @@ function goodRain(raindrop) {
 /**
  * Makes the umbrella
  */
-function drawUmbrella() {
+function drawShield() {
 
-    // umbrella cap
+    // Shield shell(?)
     push();
-    fill(umbrella.fill.r, umbrella.fill.g, umbrella.fill.b);
-    arc(umbrella.x, umbrella.y, umbrella.size, umbrella.size, PI, 0);
+    fill(shield.fill);
+    arc(shield.x, shield.y, shield.size, shield.size, PI, 0);
     pop();
 
-    // umbrella stick
-    push();
-    stroke(umbrella.fill.r, umbrella.fill.g, umbrella.fill.b);
-    strokeWeight(5);
-    line(umbrella.x, umbrella.y - 55, umbrella.x, umbrella.y + 70);
-    pop();
-
-    // umbrella handle
+    // Shield handle
     push();
     noFill();
-    stroke(umbrella.fill.r, umbrella.fill.g, umbrella.fill.b);
+    stroke(shield.fill);
     strokeWeight(7);
-    arc(umbrella.x + 10, umbrella.y + 65, 20, 20, 0, PI);
+    arc(shield.x, shield.y, 20, 20, 0, PI);
     pop();
-
 
 }
