@@ -2,11 +2,12 @@
  * Icarus
  * Charlotte Walsh
  * 
- * Icarus flight sim
+ * Icarus flappy bird sim 
  */
 
 "use strict";
 
+// Sine info variables for my sanity
 var offset = 0;
 var strum = 1;
 
@@ -14,7 +15,7 @@ var strum = 1;
  * Makes Icarus a variable
  */
 let icarus = {
-    //Starting coordinates, size, and colour information
+    // Starting coordinates, size, and colour information
     x: 50,
     y: 50,
     size: 50,
@@ -46,7 +47,7 @@ function setup() {
 }
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Draws Icarus and the sea
 */
 function draw() {
     background("skyblue");
@@ -69,26 +70,26 @@ function drawSun() {
     const d = dist(icarus.x, icarus.y, sun.x, sun.y);
     const overlap = (d < icarus.size / 2 + sun.size / 2);
 
-    // Makes the minotaur chase Theseus (LEFT)
+    //  Makes Icarus move towards the sun (LEFT)
     if (!overlap && icarus.x < sun.x) {
-        icarus.x += 0.1
+        icarus.x += 0.5
     }
-    // Makes the minotaur chase Theseus (RIGHT)
+    //  Makes Icarus move towards the sun (RIGHT)
     if (!overlap && icarus.x > sun.x) {
-        icarus.x -= 0.1
+        icarus.x -= 1
     }
-    // Makes the minotaur chase Theseus (TOP)
+    //  Makes Icarus move towards the sun (TOP)
     if (!overlap && icarus.y < sun.y) {
-        icarus.y += 0.1
+        icarus.y += 0.5
     }
-    // Makes the minotaur chase Theseus (BOTTOM)
+    // Makes Icarus move towards the sun (BOTTOM)
     if (!overlap && icarus.y > sun.y) {
-        icarus.y -= 0.1
+        icarus.y -= 1
     }
 
     // Makes Icarus fall 
     if (overlap) {
-        icarus.gravity += 1;
+        icarus.gravity += 3;
     }
 
     // Draws Icarus
@@ -142,13 +143,6 @@ function icarusMove() {
     else {
         icarus.velocity.y = 0;
     }
-    // LEFT ARROW
-    if (keyIsDown(LEFT_ARROW)) { icarus.velocity.x = (-icarus.speed + 2); }
-    // RIGHT ARROW
-    else if (keyIsDown(RIGHT_ARROW)) {
-        icarus.velocity.x = (icarus.speed - 2);
-    }
-    else { icarus.velocity.x = 0; }
 
     // Gives Icarus the burden of gravity
     icarus.gravitySpeed += icarus.gravity;

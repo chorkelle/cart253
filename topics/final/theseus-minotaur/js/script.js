@@ -290,6 +290,10 @@ function moveMinotaur() {
         theseus.size -= 1;
     }
 
+    if (theseus.size <= 0) {
+
+    }
+
     // Draws the minotaur
     push();
     noStroke();
