@@ -151,7 +151,7 @@ function moveHand(hand) {
     }
 
     if (hand.x > pandora.x + pandora.size / 2) {
-        hand.x -= random(1, hand.velocity);
+        hand.x -= random(-1, hand.velocity);
     }
     if (hand.x < pandora.x + pandora.size / 2) {
         hand.x += random(1, hand.velocity);
@@ -188,12 +188,13 @@ function evilRain(hand) {
 
 }
 
+
 function openPandora(hand) {
     // Calculate distance between hand and pandoras box 
     const d = dist(pandora.x, pandora.y, hand.x, hand.y);
     const overlap = (d < pandora.size / 2 + hand.size / 2);
 
-    // Makes the raindrop restart its fall cycle and get HUGE!!
+    // 
     if (overlap) {
         pandora.x += random(-2, 2);
         pandora.y += random(-1, 1);
