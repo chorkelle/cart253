@@ -194,7 +194,6 @@ Coursework repository for CART253 with Pippin Barr
 ---
 
 
-
 # Final Prototype - Greek Myth Minigames
 
 ### Theseus and the Minotaur
