@@ -192,3 +192,34 @@ Coursework repository for CART253 with Pippin Barr
 >[Arrays Journal](journal.md)
 
 ---
+
+
+
+# Final Prototype - Greek Myth Minigames
+
+### Theseus and the Minotaur
+<img src="./images/cat-mouse-ss.png" width="250">
+
+> [View Online](./topics/final/theseus-minotaur/)
+
+> [View Code](https://github.com/chorkelle/cart253/tree/main/topics/final/theseus-minotaur)
+
+### Icarus
+<img src="./images/eye-see-you-ss.png" width="250">
+
+> [View Online](./topics/final/icarus/)
+
+> [View Code](https://github.com/chorkelle/cart253/tree/main/topics/final/icarus)
+
+### Pandora's Box
+<img src="./images/kyle-ss.png" width="250">
+
+> [View Online](./topics/final/pandoras-box/)
+
+> [View Code](https://github.com/chorkelle/cart253/tree/main/topics/final/pandoras-box)
+
+## Journal Entry
+
+>[Final Journals](journal.md)
+
+---
