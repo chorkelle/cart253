@@ -225,16 +225,19 @@ function drawLabyrinth() {
 
 }
 
+// Draws the end scene
 function endScene() {
 
-
+    // Lets the game 'end'
     if (theseus.size <= 1) {
         theseus.size = 0;
         gameOver = true;
     }
 
+    // Draws the end scene if the game is over
     if (gameOver) {
 
+        // Starts the timer
         time += 0.01;
 
         // Covers the screen in black
@@ -243,6 +246,7 @@ function endScene() {
         rect(0, 0, 850, 600);
         pop();
 
+        // Displays text
         if (time >= 4) {
             push();
             fill("white");
@@ -253,13 +257,26 @@ function endScene() {
             pop();
         }
 
+        // Displays text
         if (time >= 5) {
             push();
             fill("white");
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("ever get to see the sky?", width / 2, 275)
+            text("ever get to see the sky?", width / 2, 275);
+            pop();
+        }
+
+        // Displays text
+        if (time >= 7) {
+            push();
+            fill("white");
+            textSize(35);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("Get ready to fly", width / 2, 400);
+            text("use '↑'", width / 2, 450);
             pop();
         }
     }
