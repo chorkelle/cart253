@@ -88,6 +88,8 @@ function draw() {
 
     endScene();
 
+    drawLabyrinth();
+
     // there has to be a better way good god
     // drawLabyrinth();
     // labyrinthWalls(B);
@@ -185,19 +187,19 @@ function moveMinotaur() {
  */
 function drawLabyrinth() {
 
-    // let wallX = labyrinthWalls.labyrinth.walls[1].x;
+    let wallX = labyrinthWalls.labyrinth.walls[1].x;
 
-    // let wallY = labyrinthWalls.labyrinth.walls[2].y;
+    let wallY = labyrinthWalls.labyrinth.walls[2].y;
 
-    // let wallWidth = labyrinthWalls.labyrinth.walls[3].width;
+    let wallWidth = labyrinthWalls.labyrinth.walls[3].width;
 
-    // let wallHeight = labyrinthWalls.labyrinth.walls[4].height;
+    let wallHeight = labyrinthWalls.labyrinth.walls[4].height;
 
-    // // Draws a rectangle over the walls to check for bugs
-    // push();
-    // fill("blue");
-    // rect(wallX, wallY, wallWidth, wallHeight)
-    // pop();
+    // Draws a rectangle over the walls to check for bugs
+    push();
+    fill("blue");
+    rect(wallX, wallY, wallWidth, wallHeight)
+    pop();
 
     // // Makes the labyrinth walls interactive
     // const overlap = (theseus.x + theseus.size / 2 > wall.x &&

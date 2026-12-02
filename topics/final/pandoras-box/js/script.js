@@ -7,6 +7,7 @@
 
 "use strict";
 
+// Makes the arms an array
 let trail = [];
 const maxTrailLength = 500;
 
@@ -14,44 +15,42 @@ const maxTrailLength = 500;
  * Makes the hands come for the box
 */
 const hand = {
-
+    // Size, position, and colour info
     x: 300,
     y: 0,
     size: 15,
     fill: "red",
+    // Hand's velocity
     velocity: 5
-
 }
 
 /**
  * Shield to protect the box
 */
 const shield = {
-
+    // Size, position, and colour info
     x: 0,
     y: 0,
     size: 100,
     fill: "gold"
-
 }
 
 const pandora = {
-
+    // Size, position, and colour info
     x: 375,
     y: 500,
     size: 100,
     fill: "black",
-
 }
+
+let chaos = false;
 
 /**
  *  Creates the canvas
 */
 function setup() {
-
+    // Draws the canvas
     createCanvas(850, 600);
-
-
 }
 
 
@@ -78,10 +77,15 @@ function draw() {
 
     openPandora(hand);
 
+    chaosBox();
+
     drawPandora();
 
 }
 
+/**
+ * Draws pandora's box
+ */
 function drawPandora() {
     // Draws the box
     noStroke();
@@ -92,11 +96,11 @@ function drawPandora() {
 }
 
 /**
- * Draws the raindrops (individually because I couldnt figure out how to multiply them... yet)
+ * Draws the hands
 */
 function drawHand(hand) {
 
-    // Draws the raindrops
+    // Draws the wrist
     noStroke();
     push();
     fill(hand.fill);
@@ -150,6 +154,7 @@ function moveHand(hand) {
             hand.x = random(0, 850);
     }
 
+    // Moves the hands towards the box
     if (hand.x > pandora.x + pandora.size / 2) {
         hand.x -= random(-1, hand.velocity);
     }
@@ -157,7 +162,8 @@ function moveHand(hand) {
         hand.x += random(1, hand.velocity);
     }
 
-    // hand.velocity += 0.01;
+    // Makes the hands slowly move faster over time
+    hand.velocity += 0.01;
 
 }
 
@@ -165,10 +171,8 @@ function moveHand(hand) {
  * Makes the shield your curser
  */
 function updateShield() {
-
     shield.x = mouseX;
     shield.y = mouseY;
-
 }
 
 /**
@@ -194,16 +198,44 @@ function openPandora(hand) {
     const d = dist(pandora.x, pandora.y, hand.x, hand.y);
     const overlap = (d < pandora.size / 2 + hand.size / 2);
 
+
     // 
     if (overlap) {
-        pandora.x += random(-2, 2);
+        randomSeed(200);
+        // Draws chaos particles
+        push();
+        fill("black");
+        ellipse(random(0, 850), random(0, 600), random(2, 100));
+        pop();
+
+        chaos = true;
+    }
+}
+
+function chaosBox() {
+
+    let time = 0;
+    randomSeed(200);
+
+    if (chaos) {
+
+        // Adds time
+        time += 0.1;
+
+        // Draws chaos particles
+        push();
+        fill("black");
+        ellipse(random(0, 850), random(0, 600), random(2, 100));
+        pop();
+
+        pandora.x += random(-2 * time, 2); o
         pandora.y += random(-1, 1);
     }
 
 }
 
 /**
- * Makes the umbrella
+ * Draws the shield
  */
 function drawShield() {
 
@@ -220,5 +252,4 @@ function drawShield() {
     strokeWeight(7);
     arc(shield.x, shield.y, 20, 20, 0, PI);
     pop();
-
 }
