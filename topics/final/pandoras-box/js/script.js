@@ -7,6 +7,11 @@
 
 "use strict";
 
+let time = 0;
+
+let chaosOffset = 0.2;
+let chaosMult = 0.1;
+
 // Makes the arms an array
 let trail = [];
 const maxTrailLength = 500;
@@ -73,7 +78,7 @@ function draw() {
     updateShield();
 
     //Makes the rain drops bigger for the evil raindrop
-    evilRain(hand);
+    protectBox(hand);
 
     openPandora(hand);
 
@@ -178,7 +183,7 @@ function updateShield() {
 /**
    * Makes the umbrella catch the rain
    */
-function evilRain(hand) {
+function protectBox(hand) {
     // Calculate distance between hand and pandoras 
     const d = dist(shield.x, shield.y, hand.x, hand.y);
     const overlap = (d < shield.size / 2 + hand.size / 2);
@@ -199,37 +204,47 @@ function openPandora(hand) {
     const overlap = (d < pandora.size / 2 + hand.size / 2);
 
 
-    // 
+    // If the hands reach the box, chaos becomes true
     if (overlap) {
-        randomSeed(200);
-        // Draws chaos particles
-        push();
-        fill("black");
-        ellipse(random(0, 850), random(0, 600), random(2, 100));
-        pop();
-
         chaos = true;
     }
 }
 
 function chaosBox() {
 
-    let time = 0;
-    randomSeed(200);
+
 
     if (chaos) {
+        time += 1;
+        if (time > 2) {
+            // Draws chaos particles
+            push();
+            fill("black");
+            ellipse(random(0, 850), random(0, 600), random(2, 100));
+            pop();
+        }
 
-        // Adds time
-        time += 0.1;
+        if (time > 4) {
+            // Draws chaos particles
+            push();
+            fill("black");
+            ellipse(random(0, 850), random(0, 600), random(2, 100));
+            pop();
+        }
+        // Make pandoras box flip out
+        let x = random(-chaosOffset, chaosOffset)
+        let y = random(-chaosOffset, chaosOffset)
+        chaosOffset += chaosMult;
+        // Makes pandoras box grow and shake
+        pandora.x += x;
+        pandora.y += y;
+        pandora.size += 1;
 
-        // Draws chaos particles
-        push();
-        fill("black");
-        ellipse(random(0, 850), random(0, 600), random(2, 100));
-        pop();
+        hand.fill = "black";
 
-        pandora.x += random(-2 * time, 2); o
-        pandora.y += random(-1, 1);
+        shield.x = -500;
+        shield.y = -500;
+        shield.size = 0;
     }
 
 }
