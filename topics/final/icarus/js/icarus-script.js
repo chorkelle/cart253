@@ -11,6 +11,10 @@
 var offset = 0;
 var strum = 1;
 
+let time = 0;
+// Lets the game end
+let gameOver = false;
+
 /**
  * Makes Icarus a variable
  */
@@ -156,4 +160,71 @@ function icarusMove() {
     ellipse(icarus.x, icarus.y, icarus.size);
     pop();
 
+}
+
+// Draws the end scene
+function endScene() {
+
+    // Lets the game 'end'
+    if (icarus.y >= 650) {
+        gameOver = true;
+    }
+
+    // Draws the end scene if the game is over
+    if (gameOver) {
+
+        // Starts the timer
+        time += 0.01;
+
+        // Covers the screen in black
+        push();
+        fill("black");
+        rect(0, 0, 850, 600);
+        pop();
+
+        // Displays text
+        if (time >= 4) {
+            push();
+            fill("white");
+            textSize(48);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("Does the minotaur", width / 2, 200);
+            pop();
+        }
+
+        // Displays text
+        if (time >= 5) {
+            push();
+            fill("white");
+            textSize(48);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("ever get to see the sky?", width / 2, 275);
+            pop();
+        }
+
+        // Displays text
+        if (time >= 7) {
+            push();
+            fill("white");
+            textSize(35);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("Get ready to fly", width / 2, 400);
+            text("use '↑'", width / 2, 450);
+            pop();
+        }
+
+        // if (gameOver && time >= 10 && !switchedScripts) {
+        //     switchedScripts = true;
+        //     window.location.search = "?mode=icarus";
+        // }
+
+        // if (time >= 10) {
+        //     const script = document.createElement('script');
+        //     script.src = 'icarus-script.js';
+        //     document.body.appendChild(script);
+        // }
+    }
 }

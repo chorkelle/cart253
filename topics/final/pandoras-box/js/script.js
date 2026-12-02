@@ -9,8 +9,8 @@
 
 let time = 0;
 
-let chaosOffset = 0.2;
-let chaosMult = 0.1;
+let chaosOffset = 0.1;
+let chaosMult = 0.01;
 
 // Makes the arms an array
 let trail = [];
@@ -85,6 +85,8 @@ function draw() {
     chaosBox();
 
     drawPandora();
+
+
 
 }
 
@@ -210,45 +212,6 @@ function openPandora(hand) {
     }
 }
 
-function chaosBox() {
-
-
-
-    if (chaos) {
-        time += 1;
-        if (time > 2) {
-            // Draws chaos particles
-            push();
-            fill("black");
-            ellipse(random(0, 850), random(0, 600), random(2, 100));
-            pop();
-        }
-
-        if (time > 4) {
-            // Draws chaos particles
-            push();
-            fill("black");
-            ellipse(random(0, 850), random(0, 600), random(2, 100));
-            pop();
-        }
-        // Make pandoras box flip out
-        let x = random(-chaosOffset, chaosOffset)
-        let y = random(-chaosOffset, chaosOffset)
-        chaosOffset += chaosMult;
-        // Makes pandoras box grow and shake
-        pandora.x += x;
-        pandora.y += y;
-        pandora.size += 1;
-
-        hand.fill = "black";
-
-        shield.x = -500;
-        shield.y = -500;
-        shield.size = 0;
-    }
-
-}
-
 /**
  * Draws the shield
  */
@@ -267,4 +230,38 @@ function drawShield() {
     strokeWeight(7);
     arc(shield.x, shield.y, 20, 20, 0, PI);
     pop();
+}
+
+/**
+ * Makes chaos scene
+ */
+function chaosBox() {
+
+    if (chaos) {
+
+        // Draws chaos particles
+        push();
+        fill("black");
+        ellipse(random(0, 850), random(0, 600), random(2, 100));
+        pop();
+
+
+        // Make pandoras box flip out
+        let x = random(-chaosOffset, chaosOffset)
+        let y = random(-chaosOffset, chaosOffset)
+        chaosOffset += chaosMult;
+
+        pandora.x = -10;
+        pandora.y = -10;
+        // Makes pandoras box grow and shake
+        pandora.x += x;
+        pandora.y += y;
+        pandora.size += 1;
+
+        hand.fill = "black";
+
+        shield.x = -500;
+        shield.y = -500;
+        shield.size = 0;
+    }
 }
