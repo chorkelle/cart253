@@ -165,7 +165,7 @@ function icarusMove() {
 function endScene() {
 
     // Lets the game 'end'
-    if (icarus.y >= 650) {
+    if (icarus.y >= 500) {
         gameOver = true;
     }
 
