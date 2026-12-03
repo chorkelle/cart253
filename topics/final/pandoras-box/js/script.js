@@ -183,7 +183,7 @@ function updateShield() {
 }
 
 /**
-   * Makes the umbrella catch the rain
+   * Lets the shield actually protect the box
    */
 function protectBox(hand) {
     // Calculate distance between hand and pandoras 
@@ -239,29 +239,80 @@ function chaosBox() {
 
     if (chaos) {
 
+        // Starts the timer
+        time += 0.01;
+
         // Draws chaos particles
         push();
         fill("black");
         ellipse(random(0, 850), random(0, 600), random(2, 100));
         pop();
 
-
         // Make pandoras box flip out
         let x = random(-chaosOffset, chaosOffset)
         let y = random(-chaosOffset, chaosOffset)
         chaosOffset += chaosMult;
-
-        pandora.x = -10;
-        pandora.y = -10;
+        // Moves the box to the top left corner
+        pandora.x = 200;
+        pandora.y = 200;
         // Makes pandoras box grow and shake
         pandora.x += x;
         pandora.y += y;
         pandora.size += 1;
 
+        // Changes the hands to black and makes them faster
         hand.fill = "black";
+        hand.velocity += 0.1;
 
+        // Makes the shield disappear
         shield.x = -500;
         shield.y = -500;
         shield.size = 0;
+
+        // Brings the endscene in after chaos takes over
+        if (time > 4) {
+            // Covers the screen in black
+            push();
+            fill("black");
+            rect(0, 0, 850, 600);
+            pop();
+            // Makes pandora disappear
+            pandora.size = 0;
+        }
+
+        // Displays text
+        if (time >= 9) {
+            push();
+            fill("white");
+            textSize(48);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("", width / 2, 200);
+            pop();
+        }
+
+        // Displays text
+        if (time >= 11) {
+            push();
+            fill("white");
+            textSize(48);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("could have changed your fate?", width / 2, 275);
+            pop();
+        }
+
+        // Displays text
+        if (time >= 13) {
+            push();
+            fill("white");
+            textSize(35);
+            textStyle(BOLD);
+            textAlign(CENTER, CENTER);
+            text("Thanks for playing!", width / 2, 400);
+            text("chork", width / 2, 450);
+            pop();
+        }
+
     }
 }
