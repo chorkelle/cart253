@@ -153,9 +153,9 @@ function drawHand(hand) {
  */
 function moveHand(hand) {
 
-    // moves the rain down
+    // Moves the hands down
     hand.y += hand.velocity
-    // brings back the raindrop
+    // Lets the hands keep coming for the box
     if (hand.y >= 600) {
         hand.y = 0,
             hand.x = random(0, 850);
@@ -198,7 +198,6 @@ function protectBox(hand) {
     }
 
 }
-
 
 function openPandora(hand) {
     // Calculate distance between hand and pandoras box 
@@ -287,7 +286,7 @@ function chaosBox() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("", width / 2, 200);
+            text("Placeholder cool end", width / 2, 200);
             pop();
         }
 
@@ -298,7 +297,7 @@ function chaosBox() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("could have changed your fate?", width / 2, 275);
+            text("game quote wow omg", width / 2, 275);
             pop();
         }
 

@@ -6,14 +6,15 @@ Charlotte Walsh
 
 ## Description
 
-Escape the maze before the minotaur gets you
+Escape the maze before the minotaur gets you... only to escape is to be eaten. Using all four arrow keys, try to navigate your way through the maze.
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
+> - This project is inspired by the story of Theseus and the Minotaur.
 > - This project uses [p5.js](https://p5js.org).
-> - The mouse image is from the Apple emoji set.
-> - The cheese image is from the Apple emoji set.
-> - The dynamite image is from Minecraft.
-> - The win screen mouse image and lose screen mouse image are from Amari on Unsplash, edited by me.
+> - This project is inspired by code from a previous prototype, Mousey Maze and Mousey Maze 2.0. 
+> - The maze was drawn in Procreate by me.
+
+## License
+
+> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.

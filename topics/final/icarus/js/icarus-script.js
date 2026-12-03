@@ -77,27 +77,27 @@ function drawSun() {
 
     //  Makes Icarus move towards the sun (LEFT)
     if (!overlap && icarus.x < sun.x) {
-        icarus.x += 0.5
+        icarus.x += 0.3;
     }
     //  Makes Icarus move towards the sun (RIGHT)
     if (!overlap && icarus.x > sun.x) {
-        icarus.x -= 1
+        icarus.x -= 1;
     }
     //  Makes Icarus move towards the sun (TOP)
     if (!overlap && icarus.y < sun.y) {
-        icarus.y += 0.5
+        icarus.y += 0.5;
     }
     // Makes Icarus move towards the sun (BOTTOM)
     if (!overlap && icarus.y > sun.y) {
-        icarus.y -= 1
+        icarus.y -= 2;
     }
 
     // Makes Icarus fall 
     if (overlap) {
-        icarus.gravity += 3;
+        icarus.gravity += 2;
     }
 
-    // Draws Icarus
+    // Draws the Sun
     push();
     noStroke();
     fill(sun.fill);
