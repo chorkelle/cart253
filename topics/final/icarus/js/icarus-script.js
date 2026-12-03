@@ -62,6 +62,7 @@ function draw() {
     // Draws the wave
     drawWave();
 
+    endScene();
 
 }
 
@@ -105,8 +106,6 @@ function drawSun() {
 
     // Moves the sun slowly across the screen
     sun.x -= sun.speed;
-
-
 
 }
 
@@ -189,7 +188,7 @@ function endScene() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("Does the minotaur", width / 2, 200);
+            text("Could a shield have", width / 2, 200);
             pop();
         }
 
@@ -200,7 +199,7 @@ function endScene() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("ever get to see the sky?", width / 2, 275);
+            text("protected Icarus from the sun?", width / 2, 275);
             pop();
         }
 
@@ -211,20 +210,9 @@ function endScene() {
             textSize(35);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
-            text("Get ready to fly", width / 2, 400);
-            text("use '↑'", width / 2, 450);
+            text("Your mouse is a shield.", width / 2, 400);
+            text("protect pandora's box", width / 2, 450);
             pop();
         }
-
-        // if (gameOver && time >= 10 && !switchedScripts) {
-        //     switchedScripts = true;
-        //     window.location.search = "?mode=icarus";
-        // }
-
-        // if (time >= 10) {
-        //     const script = document.createElement('script');
-        //     script.src = 'icarus-script.js';
-        //     document.body.appendChild(script);
-        // }
     }
 }
