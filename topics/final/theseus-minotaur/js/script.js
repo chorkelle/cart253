@@ -178,14 +178,15 @@ function moveMinotaur() {
  */
 function labyrinth() {
 
+    // Defines the overlap between Theseus and the walls of the labyrinth
     let overlap = false;
 
     for (let wall of labyrinthWalls.walls) {
-        // Draws a rectangle over the walls to check for bugs
-        push();
-        fill("blue");
-        rect(wall.x, wall.y, wall.width, wall.height)
-        pop();
+        // // Draws a rectangle over the walls to check for bugs
+        // push();
+        // fill("blue");
+        // rect(wall.x, wall.y, wall.width, wall.height)
+        // pop();
 
         // Makes the labyrinth walls interactive
         overlap = (theseus.x + theseus.size / 2 > wall.x &&
@@ -195,6 +196,7 @@ function labyrinth() {
             theseus.y + theseus.size / 2 > wall.y &&
             // bottom of wall
             theseus.y - theseus.size / 2 < wall.y + wall.height);
+        // If Theseus touches a wall it 'breaks' the loop so that I don't destroy all my info
         if (overlap) {
             break;
         }
