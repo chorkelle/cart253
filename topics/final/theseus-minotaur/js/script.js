@@ -41,7 +41,7 @@ let minotaur = {
 }
 
 // Stores labyrinth info
-let labyrinth = {
+let labyrinthBG = {
     x: 0,
     y: 0,
     image: undefined,
@@ -49,8 +49,8 @@ let labyrinth = {
 
 let time = 0;
 
-// // Stores the data JSON file
-// let labyrinthWalls;
+// Stores the data JSON file
+let labyrinthWalls;
 
 // Lets the game end
 let gameOver = false;
@@ -58,10 +58,10 @@ let gameOver = false;
 async function preload() {
 
     // Loads the labyrinth image
-    labyrinth.image = await loadImage("./assets/images/labyrinth.png")
+    labyrinthBG.image = await loadImage("./assets/images/labyrinth.png")
 
-    // // Loads the JSON data
-    // labyrinthWalls = await loadJSON("assets/data/labyrinth.json");
+    // Loads the JSON data
+    labyrinthWalls = await loadJSON("assets/data/labyrinth.json");
 }
 
 async function setup() {
@@ -77,7 +77,7 @@ function draw() {
 
     // Makes the maze exist
     push();
-    image(labyrinth.image, labyrinth.x, labyrinth.y);
+    image(labyrinthBG.image, labyrinthBG.x, labyrinthBG.y);
     pop();
 
     // Moves Theseus
@@ -91,27 +91,27 @@ function draw() {
 
     // there has to be a better way good god
     // drawLabyrinth();
-    labyrinthWalls(A);
-    labyrinthWalls(B);
-    labyrinthWalls(C);
-    labyrinthWalls(D);
-    labyrinthWalls(E);
-    labyrinthWalls(F);
-    labyrinthWalls(G);
-    labyrinthWalls(H);
-    labyrinthWalls(I);
-    labyrinthWalls(J);
-    labyrinthWalls(K);
-    labyrinthWalls(L);
-    labyrinthWalls(M);
-    labyrinthWalls(N);
-    labyrinthWalls(O);
-    labyrinthWalls(P);
-    labyrinthWalls(Q);
-    labyrinthWalls(R);
-    labyrinthWalls(S);
-    labyrinthWalls(T);
-    labyrinthWalls(U);
+    labyrinth();
+    // labyrinthWalls(B);
+    // labyrinthWalls(C);
+    // labyrinthWalls(D);
+    // labyrinthWalls(E);
+    // labyrinthWalls(F);
+    // labyrinthWalls(G);
+    // labyrinthWalls(H);
+    // labyrinthWalls(I);
+    // labyrinthWalls(J);
+    // labyrinthWalls(K);
+    // labyrinthWalls(L);
+    // labyrinthWalls(M);
+    // labyrinthWalls(N);
+    // labyrinthWalls(O);
+    // labyrinthWalls(P);
+    // labyrinthWalls(Q);
+    // labyrinthWalls(R);
+    // labyrinthWalls(S);
+    // labyrinthWalls(T);
+    // labyrinthWalls(U);
 }
 
 /**
@@ -185,31 +185,29 @@ function moveMinotaur() {
 /**
  * Creates the labyrinth walls 
  */
-function labyrinthWalls(wall) {
+function labyrinth() {
 
-    // let wallX = labyrinthWalls.labyrinth.walls[1].x;
+    let overlap = false;
 
-    // let wallY = labyrinthWalls.labyrinth.walls[2].y;
+    for (let wall of labyrinthWalls.walls) {
+        // Draws a rectangle over the walls to check for bugs
+        push();
+        fill("blue");
+        rect(wall.x, wall.y, wall.width, wall.height)
+        pop();
 
-    // let wallWidth = labyrinthWalls.labyrinth.walls[3].width;
-
-    // let wallHeight = labyrinthWalls.labyrinth.walls[4].height;
-
-    // // Draws a rectangle over the walls to check for bugs
-    // push();
-    // fill("blue");
-    // rect(wallX, wallY, wallWidth, wallHeight)
-    // pop();
-
-    // Makes the labyrinth walls interactive
-    const overlap = (theseus.x + theseus.size / 2 > wall.x &&
-        // right of wall
-        theseus.x - theseus.size / 2 < wall.x + wall.width &&
-        // top of wall
-        theseus.y + theseus.size / 2 > wall.y &&
-        // bottom of wall
-        theseus.y - theseus.size / 2 < wall.y + wall.height);
-
+        // Makes the labyrinth walls interactive
+        overlap = (theseus.x + theseus.size / 2 > wall.x &&
+            // right of wall
+            theseus.x - theseus.size / 2 < wall.x + wall.width &&
+            // top of wall
+            theseus.y + theseus.size / 2 > wall.y &&
+            // bottom of wall
+            theseus.y - theseus.size / 2 < wall.y + wall.height);
+        if (overlap) {
+            break;
+        }
+    }
 
     // Returns mouse to beginning
     if (overlap) {
@@ -217,8 +215,6 @@ function labyrinthWalls(wall) {
         theseus.y -= theseus.velocity.y;
         theseus.velocity.x = 0;
         theseus.velocity.y = 0;
-    } else {
-        theseus.speed = theseus.speed;
     }
 
     // Constrains Theseus to canvas
@@ -284,146 +280,8 @@ function endScene() {
             text("Get ready to fly", width / 2, 400);
             text("use '↑'", width / 2, 450);
             pop();
+
+            window.open("../icarus/", "_self");
         }
     }
-}
-
-// if (gameOver && time >= 10 && !switchedScripts) {
-//     switchedScripts = true;
-//     window.location.search = "?mode=icarus";
-// }
-
-// if (time >= 10) {
-//     const script = document.createElement('script');
-//     script.src = 'icarus-script.js';
-//     document.body.appendChild(script);
-// }
-
-// DATA IGNORE
-
-let A = {
-    x: 0,
-    y: -20,
-    width: 30,
-    height: 460
-}
-let B = {
-    x: 0,
-    y: 530,
-    width: 30,
-    height: 100
-}
-let C = {
-    x: 0,
-    y: 0,
-    width: 599,
-    height: 35
-}
-let D = {
-    x: 128,
-    y: -20,
-    width: 42,
-    height: 170
-}
-let E = {
-    x: 118,
-    y: 245,
-    width: 50,
-    height: 500
-}
-let F = {
-    x: 258,
-    y: 110,
-    width: 48,
-    height: 170
-}
-let G = {
-    x: 258,
-    y: 370,
-    width: 48,
-    height: 123
-}
-let H = {
-    x: 258,
-    y: 185,
-    width: 95,
-    height: 40
-}
-let I = {
-    x: 258,
-    y: 448,
-    width: 97,
-    height: 45
-}
-let J = {
-    x: 453,
-    y: 185,
-    width: 95,
-    height: 42
-}
-let K = {
-    x: 451,
-    y: 449,
-    width: 97,
-    height: 44
-}
-let L = {
-    x: 517,
-    y: -20,
-    width: 45,
-    height: 302
-}
-let M = {
-    x: 517,
-    y: 368,
-    width: 45,
-    height: 125
-}
-let N = {
-    x: 681,
-    y: 322,
-    width: 42,
-    height: 400
-}
-let O = {
-    x: 640,
-    y: 322,
-    width: 42,
-    height: 35
-}
-let P = {
-    x: 160,
-    y: 567,
-    width: 160,
-    height: 35
-}
-let Q = {
-    x: 422,
-    y: 567,
-    width: 300,
-    height: 35
-}
-let R = {
-    x: 708,
-    y: 0,
-    width: 40,
-    height: 221
-}
-let S = {
-    x: 655,
-    y: 184,
-    width: 60,
-    height: 37
-}
-let T = {
-    x: 824,
-    y: 0,
-    width: 40,
-    height: 90
-}
-let U = {
-    x: 824,
-    y: 214,
-    width: 40,
-    height: 400
 }
