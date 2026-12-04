@@ -214,5 +214,10 @@ function endScene() {
             text("protect pandora's box", width / 2, 450);
             pop();
         }
+
+        // Switches the game
+        if (time >= 12) {
+            window.open("../pandoras-box/", "_self");
+        }
     }
 }

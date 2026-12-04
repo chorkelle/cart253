@@ -47,6 +47,7 @@ let labyrinthBG = {
     image: undefined,
 }
 
+// Stores time as a variable
 let time = 0;
 
 // Stores the data JSON file
@@ -55,6 +56,9 @@ let labyrinthWalls;
 // Lets the game end
 let gameOver = false;
 
+/**
+ * Loads data and image files
+ */
 async function preload() {
 
     // Loads the labyrinth image
@@ -64,6 +68,9 @@ async function preload() {
     labyrinthWalls = await loadJSON("assets/data/labyrinth.json");
 }
 
+/**
+ * Creates the canvas an preloads data and image files
+ */
 async function setup() {
     createCanvas(850, 600);
     x = width / 2;
@@ -72,7 +79,11 @@ async function setup() {
     await preload();
 }
 
+/**
+ * Displays the game
+ */
 function draw() {
+    // Draws the background
     background(230);
 
     // Makes the maze exist
@@ -86,32 +97,12 @@ function draw() {
     // Moves the Minotaur
     moveMinotaur();
 
+    // Stores the labyrinth collisions
+    labyrinth();
+
+    // Draws the end scene
     endScene();
 
-
-    // there has to be a better way good god
-    // drawLabyrinth();
-    labyrinth();
-    // labyrinthWalls(B);
-    // labyrinthWalls(C);
-    // labyrinthWalls(D);
-    // labyrinthWalls(E);
-    // labyrinthWalls(F);
-    // labyrinthWalls(G);
-    // labyrinthWalls(H);
-    // labyrinthWalls(I);
-    // labyrinthWalls(J);
-    // labyrinthWalls(K);
-    // labyrinthWalls(L);
-    // labyrinthWalls(M);
-    // labyrinthWalls(N);
-    // labyrinthWalls(O);
-    // labyrinthWalls(P);
-    // labyrinthWalls(Q);
-    // labyrinthWalls(R);
-    // labyrinthWalls(S);
-    // labyrinthWalls(T);
-    // labyrinthWalls(U);
 }
 
 /**
@@ -223,10 +214,6 @@ function labyrinth() {
 
 }
 
-
-// // Example: switch when a button is clicked
-// document.getElementById('myButton').addEventListener('click', switchScript);
-
 // Draws the end scene
 function endScene() {
 
@@ -281,6 +268,11 @@ function endScene() {
             text("use '↑'", width / 2, 450);
             pop();
 
+            window.open("../icarus/", "_self");
+        }
+
+        // Switches the game
+        if (time >= 12 && keyCode(UP_ARROW)) {
             window.open("../icarus/", "_self");
         }
     }
