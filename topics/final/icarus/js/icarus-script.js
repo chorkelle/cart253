@@ -2,16 +2,18 @@
  * Icarus
  * Charlotte Walsh
  * 
- * Icarus flappy bird sim 
+ * Avoid falling into the waves but beware the sun may melt your wax wings. Use the up arrow to fly to safety. 
  */
 
 "use strict";
 
-// Sine info variables for my sanity
+// Sine info variables for the waves
 var offset = 0;
 var strum = 1;
 
+// Stores time as a variable
 let time = 0;
+
 // Lets the game end
 let gameOver = false;
 
@@ -35,11 +37,14 @@ let icarus = {
     gravity: 0.25
 }
 
+// Stores the sun info
 let sun = {
+    // Size, position and colour info
     x: 775,
     y: 100,
     size: 75,
     fill: 255,
+    // Speed
     speed: 0.1,
 }
 
@@ -54,20 +59,25 @@ function setup() {
  * Draws Icarus and the sea
 */
 function draw() {
+    // Draws the background
     background("skyblue");
+
     // Draws the sun
     drawSun();
+
     // Draws Icarus
     icarusMove();
-    // Draws the wave
+
+    // Draws the waves
     drawWave();
 
+    // Displays the end scene
     endScene();
 
 }
 
 /**
- * Draws the sun
+ * Draws the sun and pulls Icarus towards it
  */
 function drawSun() {
 
@@ -121,10 +131,10 @@ function drawWave() {
     stroke("white");
     beginShape();
     vertex(0, 600);
+    // Creates the looping wave animation
     for (var x = 0; x < 850; x++) {
-        //var angle = map(x, 0, width, 0, TWO_PI);
         var angle = offset + x * 0.01;
-        // map x between 0 and width to 0 and Two Pi
+        // Maps the wave coordinates (and ranomizes the edge of the wave slightly to get the strange rippley effect)
         var y = map(sin(angle), -strum, strum, random(450, 453), random(525, 528));
         vertex(x, y);
     }
@@ -188,6 +198,7 @@ function endScene() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Could a shield have", width / 2, 200);
             pop();
         }
@@ -199,6 +210,7 @@ function endScene() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("protected Icarus from the sun?", width / 2, 275);
             pop();
         }
@@ -210,6 +222,7 @@ function endScene() {
             textSize(35);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Your mouse is a shield.", width / 2, 400);
             text("protect pandora's box", width / 2, 450);
             pop();

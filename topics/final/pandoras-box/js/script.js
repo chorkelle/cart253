@@ -2,23 +2,23 @@
  * Pandoras Box
  * Charlotte Walsh 
  * 
- * Protect pandoras box and dont let it get opened.
+ * Shield the hands from opening Pandora's box! If the box is opened, no good things will come from it. Use your mouse to try and shield the box from prying hands.
  */
 
 "use strict";
 
+// Stores time as a variable
 let time = 0;
 
+// Stores the info for the box's chaos reaction
 let chaosOffset = 0.1;
 let chaosMult = 0.01;
 
-// Makes the arms an array
+// Draws the arms using an array
 let trail = [];
 const maxTrailLength = 500;
 
-/**
- * Makes the hands come for the box
-*/
+// Makes the hand a variable
 const hand = {
     // Size, position, and colour info
     x: 300,
@@ -29,9 +29,7 @@ const hand = {
     velocity: 5
 }
 
-/**
- * Shield to protect the box
-*/
+// Makes the shield a variable
 const shield = {
     // Size, position, and colour info
     x: 0,
@@ -40,6 +38,7 @@ const shield = {
     fill: "gold"
 }
 
+// Makes pandora's box a variable
 const pandora = {
     // Size, position, and colour info
     x: 375,
@@ -48,6 +47,7 @@ const pandora = {
     fill: "black",
 }
 
+// Lets you activate chaos later in game
 let chaos = false;
 
 /**
@@ -65,7 +65,7 @@ function setup() {
 function draw() {
     // Draws the background
     background(230);
-    // gets rid of cursor
+    // gets rid of the cursor
     noCursor();
 
     // Draws the hands
@@ -75,19 +75,20 @@ function draw() {
 
     // Draws the shield
     drawShield();
+    // Updates the shield based on mouse position
     updateShield();
 
-    //Makes the rain drops bigger for the evil raindrop
+    // Lets you use your shield to protect the box
     protectBox(hand);
 
+    // Calculates the distance between hand and box
     openPandora(hand);
 
+    // Causes chaos (and the end of the game)
     chaosBox();
 
+    // Draws Pandora's box
     drawPandora();
-
-
-
 }
 
 /**
@@ -132,16 +133,16 @@ function drawHand(hand) {
     rect(hand.x + 10, hand.y + 5, hand.size + 20, hand.size / 2, 3);
     pop();
 
-    // Add current position
+    // Adds the current position
     trail.push({ x: hand.x, y: hand.y });
-    // Remove the oldest position when over the limit
+    // Removes the oldest position when over the limit
     if (trail.length > maxTrailLength) {
         trail.shift();
     }
-    // Draw the trail from oldest to newest
+    // Draws the trail that makes up the arm from oldest to newest
     for (let i = 0; i < trail.length; i++) {
         let pos = trail[i];
-        // draws the trail
+        // draws the arm
         fill(hand.fill, 250);
         rect(pos.x, pos.y, 20, 20, 5);
     }
@@ -162,9 +163,10 @@ function moveHand(hand) {
     }
 
     // Moves the hands towards the box
+    // right side
     if (hand.x > pandora.x + pandora.size / 2) {
         hand.x -= random(-1, hand.velocity);
-    }
+    } // left side
     if (hand.x < pandora.x + pandora.size / 2) {
         hand.x += random(1, hand.velocity);
     }
@@ -190,7 +192,7 @@ function protectBox(hand) {
     const d = dist(shield.x, shield.y, hand.x, hand.y);
     const overlap = (d < shield.size / 2 + hand.size / 2);
 
-    // Makes the raindrop restart its fall cycle and get HUGE!!
+    // Kills the arm and makes a new one come for the box
     if (overlap) {
         hand.y = 0;
         hand.x = random(0, 600);
@@ -199,11 +201,13 @@ function protectBox(hand) {
 
 }
 
+/**
+ * Lets the box 'open' if the hand overlaps it
+ */
 function openPandora(hand) {
     // Calculate distance between hand and pandoras box 
     const d = dist(pandora.x, pandora.y, hand.x, hand.y);
     const overlap = (d < pandora.size / 2 + hand.size / 2);
-
 
     // If the hands reach the box, chaos becomes true
     if (overlap) {
@@ -232,7 +236,7 @@ function drawShield() {
 }
 
 /**
- * Makes chaos scene
+ * Makes chaos scene if the box is opened / ends the game
  */
 function chaosBox() {
 
@@ -286,6 +290,7 @@ function chaosBox() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Placeholder cool end", width / 2, 200);
             pop();
         }
@@ -297,6 +302,7 @@ function chaosBox() {
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("game quote wow omg", width / 2, 275);
             pop();
         }
@@ -308,6 +314,7 @@ function chaosBox() {
             textSize(35);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Thanks for playing!", width / 2, 400);
             text("chork", width / 2, 450);
             pop();

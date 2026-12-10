@@ -14,6 +14,8 @@ Escape the maze before the minotaur gets you... only to escape is to be eaten. U
 > - This project uses [p5.js](https://p5js.org).
 > - This project is inspired by code from a previous prototype, Mousey Maze and Mousey Maze 2.0. 
 > - The maze was drawn in Procreate by me.
+> - The arrow keys image was made by Bruno Landowskion The Noun Project.
+> - Shout out to Pippin Barr for debugging help and general coding stuff!
 
 ## License
 

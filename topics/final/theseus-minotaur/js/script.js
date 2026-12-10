@@ -2,13 +2,10 @@
  * Theseus and the Minotaur
  * Charlotte Walsh
  * 
- * Escape the minotaur's labyrinth... except you can't.
+ * Escape the maze before the minotaur gets you... only to escape is to be eaten. Using all four arrow keys, try to navigate your way through the maze.
  */
 
 "use strict";
-
-// Lets
-let x, y;
 
 // Makes the canvas a variable
 const Canvas = {
@@ -47,6 +44,13 @@ let labyrinthBG = {
     image: undefined,
 }
 
+// Stores arrows info
+let arrows = {
+    x: 310,
+    y: 240,
+    image: undefined,
+}
+
 // Stores time as a variable
 let time = 0;
 
@@ -64,6 +68,9 @@ async function preload() {
     // Loads the labyrinth image
     labyrinthBG.image = await loadImage("./assets/images/labyrinth.png")
 
+    // Loads the labyrinth image
+    arrows.image = await loadImage("./assets/images/arrows.png")
+
     // Loads the JSON data
     labyrinthWalls = await loadJSON("assets/data/labyrinth.json");
 }
@@ -72,9 +79,8 @@ async function preload() {
  * Creates the canvas an preloads data and image files
  */
 async function setup() {
+    // Creates the canvas
     createCanvas(850, 600);
-    x = width / 2;
-    y = height / 2;
 
     await preload();
 }
@@ -86,9 +92,14 @@ function draw() {
     // Draws the background
     background(230);
 
-    // Makes the maze exist
+    // Displays the maze
     push();
     image(labyrinthBG.image, labyrinthBG.x, labyrinthBG.y);
+    pop();
+
+    // Displays the maze
+    push();
+    image(arrows.image, arrows.x, arrows.y);
     pop();
 
     // Moves Theseus
@@ -110,6 +121,7 @@ function draw() {
  */
 function moveTheseus() {
 
+    // THESEUS' MOVEMENT
     // UP ARROW
     if (keyIsDown(UP_ARROW)) theseus.velocity.y = -theseus.speed;
     // DOWN ARROW
@@ -160,10 +172,10 @@ function moveMinotaur() {
         minotaur.y -= minotaur.speed
     }
 
+    // Makes Theseus shrink when the Minotaur touches him
     if (overlap) {
         theseus.size -= 0.5;
     }
-
 
     // Draws the minotaur
     push();
@@ -181,8 +193,9 @@ function labyrinth() {
     // Defines the overlap between Theseus and the walls of the labyrinth
     let overlap = false;
 
+    // Constrains Theseus to a life outside of the wall coordinates (makes them interactive)
     for (let wall of labyrinthWalls.walls) {
-        // // Draws a rectangle over the walls to check for bugs
+        // // Draws a rectangle over the walls for debugging
         // push();
         // fill("blue");
         // rect(wall.x, wall.y, wall.width, wall.height)
@@ -202,7 +215,7 @@ function labyrinth() {
         }
     }
 
-    // Returns mouse to beginning
+    // Enforces the walls
     if (overlap) {
         theseus.x -= theseus.velocity.x;
         theseus.y -= theseus.velocity.y;
@@ -216,7 +229,7 @@ function labyrinth() {
 
 }
 
-// Draws the end scene
+// Draws the end scene and starts the next game
 function endScene() {
 
     // Lets the game 'end'
@@ -239,43 +252,48 @@ function endScene() {
 
         // Displays text
         if (time >= 4) {
+            // Styles and displays the text
             push();
             fill("white");
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Does the minotaur", width / 2, 200);
             pop();
         }
 
         // Displays text
         if (time >= 5) {
+            // Styles and displays the text
             push();
             fill("white");
             textSize(48);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("ever get to see the sky?", width / 2, 275);
             pop();
         }
 
         // Displays text
         if (time >= 7) {
+            // Styles and displays the text
             push();
             fill("white");
             textSize(35);
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
+            // Displays the text
             text("Get ready to fly", width / 2, 400);
             text("use '↑'", width / 2, 450);
             pop();
+        }
 
+        // Switches the game to Icarus!
+        if (time >= 9) {
             window.open("../icarus/", "_self");
         }
 
-        // Switches the game
-        if (time >= 12 && keyCode(UP_ARROW)) {
-            window.open("../icarus/", "_self");
-        }
     }
 }
