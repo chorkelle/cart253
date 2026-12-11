@@ -291,7 +291,7 @@ function chaosBox() {
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
             // Displays the text
-            text("Placeholder cool end", width / 2, 200);
+            text("The end of one story", width / 2, 200);
             pop();
         }
 
@@ -303,7 +303,7 @@ function chaosBox() {
             textStyle(BOLD);
             textAlign(CENTER, CENTER);
             // Displays the text
-            text("game quote wow omg", width / 2, 275);
+            text("is the start of another.", width / 2, 275);
             pop();
         }
 
